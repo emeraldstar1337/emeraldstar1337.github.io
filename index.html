@@ -1,107 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#101914">
-    <meta name="description" content="the emerald star — May the Force be with you.">
-    <title>the emerald star▌</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="assets/star.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d0b">
+  <meta name="description" content="emerald star — May the Force be with you.">
+  <title>emerald star</title>
+  <link rel="preload" href="assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/vrubel-abyss.webp" as="image">
+  <link rel="icon" href="assets/star.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="floating-shapes" aria-hidden="true">
-        <div class="shape-orbit orbit-one"><svg viewBox="0 0 100 100"><path d="M50 5C57 5 58 22 65 25S85 17 90 25S80 43 83 50S100 58 96 67S77 69 72 75S71 97 61 98S47 81 40 82S25 96 17 90S23 70 20 64S1 56 3 46S22 39 26 33S25 12 34 9S43 5 50 5Z"/></svg></div>
-        <div class="shape-orbit orbit-two"><svg viewBox="0 0 100 100"><path d="M50 2C60 32 68 40 98 50C68 60 60 68 50 98C40 68 32 60 2 50C32 40 40 32 50 2Z"/></svg></div>
-        <div class="shape-orbit orbit-three"><svg viewBox="0 0 100 100"><rect x="13" y="13" width="74" height="74" rx="26" transform="rotate(22 50 50)"/></svg></div>
-        <div class="shape-orbit orbit-four"><svg viewBox="0 0 100 100"><path d="M50 5C78 5 95 29 95 50S73 94 50 94S5 74 5 50S25 5 50 5Z"/></svg></div>
-        <div class="shape-orbit orbit-five"><svg viewBox="0 0 100 100"><path d="M50 8L70 27L95 36L79 58L76 85L50 80L24 85L21 58L5 36L30 27Z"/></svg></div>
-        <div class="shape-orbit orbit-six"><svg viewBox="0 0 100 100"><path d="M50 4C64 4 64 23 77 23S100 40 88 50S95 77 79 80S65 100 50 91S23 100 20 80S1 66 12 50S0 25 23 23S35 4 50 4Z"/></svg></div>
+  <!-- Deep weathered Vrubel atmospheric canvas + fallback + subtle ash motes -->
+  <div class="vrubel-fallback" aria-hidden="true"></div>
+  <canvas id="vrubel-canvas" aria-hidden="true"></canvas>
+  <div class="vrubel-veil" aria-hidden="true"></div>
+  <canvas id="motes-canvas" aria-hidden="true"></canvas>
+
+  <main class="container">
+    <header class="hero-header reveal-item" style="--stagger: 0">
+      <div class="hero-copy">
+        <h1 class="wordmark">
+          <span class="word-emerald">emerald</span>
+          <span class="word-star">star</span>
+        </h1>
+        <p class="subtitle" data-scramble="May the Force be with you." data-scramble-intro="true">May the Force be with you.</p>
+      </div>
+
+      <!-- Subtle M3 Expressive scalloped tonal emblem (Cookie9Sided shape language) -->
+      <div class="expressive-seal" aria-hidden="true">
+        <svg class="seal-bg" viewBox="0 0 100 100">
+          <path d="M50 3C57.5 3 60.2 11.4 67 14.3C73.8 17.2 81.8 12.8 86.7 18.6C91.6 24.4 86.5 32 88.8 39.1C91.1 46.2 98.5 50 96.8 57.4C95.1 64.8 86.3 66.2 82.4 72.5C78.5 78.8 81.8 87.3 75.5 91.2C69.2 95.1 62.3 89.2 54.9 90.5C47.5 91.8 43 98.5 35.8 96C28.6 93.5 28.2 84.6 22.3 80C16.4 75.4 7.7 77.7 4.4 71C1.1 64.3 7.7 58.1 7.2 50.6C6.7 43.1 0.8 37.9 4 31C7.2 24.1 16 24.7 21.1 19.3C26.2 13.9 24.9 5.1 32 2.4C39.1 -0.3 42.5 3 50 3Z"/>
+        </svg>
+        <svg class="seal-mark" viewBox="0 0 24 24">
+          <path d="M12 2.5C13.2 8.4 15.6 10.8 21.5 12C15.6 13.2 13.2 15.6 12 21.5C10.8 15.6 8.4 13.2 2.5 12C8.4 10.8 10.8 8.4 12 2.5Z"/>
+        </svg>
+      </div>
+    </header>
+
+    <div class="bento-shell" id="bento-grid">
+      <!-- LEFT COLUMN: M3 Expressive Bento Links -->
+      <div class="bento-main">
+        <button
+          type="button"
+          class="card about-card tilt-card reveal-item"
+          id="snake-trigger"
+          style="--stagger: 1"
+          data-scramble="Don't tread on me"
+          aria-controls="snake-popover"
+          aria-expanded="false"
+        >
+          <span class="card-border-glow" aria-hidden="true"></span>
+          <span class="card-sheen" aria-hidden="true"></span>
+          <span class="card-head">
+            <span class="icon-chip magnetic-target">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.5 6C7.5 3.3 16.5 3.3 16.5 6.8C16.5 10.2 6.5 8.8 6.5 12.6C6.5 16.2 17.5 13.8 17.5 18C17.5 20.6 8.5 21.4 7.5 18M17.5 5.4L20.5 4.4M17.5 5.4L19.6 7.4"/>
+              </svg>
+            </span>
+            <span class="card-title scramble-text">Don't tread on me</span>
+          </span>
+          <span class="arrow-slot" aria-hidden="true">
+            <svg class="card-arrow arrow-a" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+            <svg class="card-arrow arrow-b" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+          </span>
+        </button>
+
+        <section class="links-grid" aria-label="Links">
+          <a
+            href="https://t.me/emeraldfall"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card link-card telegram-card tilt-card reveal-item"
+            style="--stagger: 2"
+            data-scramble="Telegram"
+          >
+            <span class="card-border-glow" aria-hidden="true"></span>
+            <span class="card-sheen" aria-hidden="true"></span>
+            <span class="link-icon magnetic-target">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 4.5L3.5 11.2L9.4 13.3L11.5 19.5L15.1 15.1L19.1 18.1L21 4.5ZM9.4 13.3L19.2 6.6L11.5 15.2"/>
+              </svg>
+            </span>
+            <span class="link-footer">
+              <span class="link-label scramble-text">Telegram</span>
+              <span class="arrow-slot" aria-hidden="true">
+                <svg class="card-arrow arrow-a" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+                <svg class="card-arrow arrow-b" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a
+            href="https://t.me/faststarsro_bot?start=ref5550544399"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card link-card tilt-card reveal-item"
+            style="--stagger: 3"
+            data-scramble="Stars Shop"
+          >
+            <span class="card-border-glow" aria-hidden="true"></span>
+            <span class="card-sheen" aria-hidden="true"></span>
+            <span class="link-icon magnetic-target">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3.5L14.6 8.8L20.5 9.6L16.2 13.7L17.2 19.5L12 16.8L6.8 19.5L7.8 13.7L3.5 9.6L9.4 8.8L12 3.5Z"/>
+              </svg>
+            </span>
+            <span class="link-footer">
+              <span class="link-label scramble-text">Stars Shop</span>
+              <span class="arrow-slot" aria-hidden="true">
+                <svg class="card-arrow arrow-a" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+                <svg class="card-arrow arrow-b" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a
+            href="https://t.me/ShrimpAgent?start=ref_uE2EMN08MU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card link-card tilt-card reveal-item"
+            style="--stagger: 4"
+            data-scramble="VPN"
+          >
+            <span class="card-border-glow" aria-hidden="true"></span>
+            <span class="card-sheen" aria-hidden="true"></span>
+            <span class="link-icon magnetic-target">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3L19.5 5.8V11.2C19.5 16 16.3 19.3 12 21C7.7 19.3 4.5 16 4.5 11.2V5.8L12 3ZM9.3 12L11.2 13.9L15 10.1"/>
+              </svg>
+            </span>
+            <span class="link-footer">
+              <span class="link-label scramble-text">VPN</span>
+              <span class="arrow-slot" aria-hidden="true">
+                <svg class="card-arrow arrow-a" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+                <svg class="card-arrow arrow-b" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a
+            href="https://open.spotify.com/playlist/6LHHmGnB7rndcD5PDrdv7T?si=56d65c3460734f97"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card link-card tilt-card reveal-item"
+            style="--stagger: 5"
+            data-scramble="Spotify Playlist"
+          >
+            <span class="card-border-glow" aria-hidden="true"></span>
+            <span class="card-sheen" aria-hidden="true"></span>
+            <span class="link-icon magnetic-target">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M7.5 9.4C10.8 8.4 14.1 8.6 17 10.2M8.1 12.4C10.8 11.6 13.6 11.8 16 13.1M8.8 15.2C10.9 14.6 13 14.8 14.9 15.8"/>
+              </svg>
+            </span>
+            <span class="link-footer">
+              <span class="link-label scramble-text">Spotify Playlist</span>
+              <span class="arrow-slot" aria-hidden="true">
+                <svg class="card-arrow arrow-a" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+                <svg class="card-arrow arrow-b" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a
+            href="https://steamcommunity.com/id/lordpavv"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card link-card tilt-card reveal-item"
+            style="--stagger: 6"
+            data-scramble="Steam"
+          >
+            <span class="card-border-glow" aria-hidden="true"></span>
+            <span class="card-sheen" aria-hidden="true"></span>
+            <span class="link-icon magnetic-target">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="16.5" cy="7.5" r="3.5"/>
+                <circle cx="8" cy="16.5" r="2.75"/>
+                <path d="M10.2 14.3L14 10.2M10.8 17.5L17.4 10.9M5.3 15.4L3 14.2"/>
+              </svg>
+            </span>
+            <span class="link-footer">
+              <span class="link-label scramble-text">Steam</span>
+              <span class="arrow-slot" aria-hidden="true">
+                <svg class="card-arrow arrow-a" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+                <svg class="card-arrow arrow-b" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+              </span>
+            </span>
+          </a>
+
+          <a
+            href="https://github.com/emeraldstar1337"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card link-card tilt-card reveal-item"
+            style="--stagger: 7"
+            data-scramble="GitHub"
+          >
+            <span class="card-border-glow" aria-hidden="true"></span>
+            <span class="card-sheen" aria-hidden="true"></span>
+            <span class="link-icon magnetic-target">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 20.5V17C5.4 17.8 5.2 15.2 3.5 14.8M15 20.5V16.8C15 15.8 14.7 15.1 14 14.7C17.4 14.3 20 13 20 8.8C20 7.6 19.6 6.5 18.8 5.7C19.1 4.8 19.1 3.8 18.6 3C17.2 3 15.9 3.7 14.8 4.6A12.2 12.2 0 0 0 9.2 4.6C8.1 3.7 6.8 3 5.4 3C4.9 3.8 4.9 4.8 5.2 5.7C4.4 6.5 4 7.6 4 8.8C4 13 6.6 14.3 10 14.7C9.3 15.1 9 15.8 9 16.8"/>
+              </svg>
+            </span>
+            <span class="link-footer">
+              <span class="link-label scramble-text">GitHub</span>
+              <span class="arrow-slot" aria-hidden="true">
+                <svg class="card-arrow arrow-a" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+                <svg class="card-arrow arrow-b" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+              </span>
+            </span>
+          </a>
+        </section>
+
+        <a
+          href="https://telegra.ph/ochehn-vazhnaya-infa-02-07"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card important-card tilt-card reveal-item"
+          style="--stagger: 8"
+          data-scramble="Important information"
+        >
+          <span class="card-border-glow" aria-hidden="true"></span>
+          <span class="card-sheen" aria-hidden="true"></span>
+          <span class="card-head">
+            <span class="icon-chip magnetic-target">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 11V16.2M12 7.8V7.9"/>
+              </svg>
+            </span>
+            <span class="card-title scramble-text">Important information</span>
+          </span>
+          <span class="arrow-slot" aria-hidden="true">
+            <svg class="card-arrow arrow-a" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+            <svg class="card-arrow arrow-b" viewBox="0 0 24 24"><path d="M7 17L17 7M8.5 7H17V15.5"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- RIGHT COLUMN: Devices + Translucent Frosted Lacrima V Card -->
+      <aside class="bento-side">
+        <section class="card system-card reveal-item" style="--stagger: 3" aria-label="Devices">
+          <span class="card-border-glow" aria-hidden="true"></span>
+          <div class="system-item">
+            <span class="system-label">OS</span>
+            <span class="system-chip" data-scramble="Arch Linux">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3L20 20L14.5 17.3L12 11.4L9.5 17.3L4 20L12 3Z"/>
+              </svg>
+              <span class="scramble-text">Arch Linux</span>
+            </span>
+          </div>
+          <div class="system-item">
+            <span class="system-label">Phone</span>
+            <span class="system-chip" data-scramble="Google Pixel 8 Pro">
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/>
+                <path d="M10.5 5.5H13.5M11 18.5H13"/>
+              </svg>
+              <span class="scramble-text">Google Pixel 8 Pro</span>
+            </span>
+          </div>
+        </section>
+
+        <section
+          class="card artifact-card reveal-item"
+          id="artifact-card"
+          style="--stagger: 4"
+          aria-label="Interactive emerald star artifact"
+        >
+          <span class="card-border-glow" aria-hidden="true"></span>
+          <span class="card-sheen" aria-hidden="true"></span>
+          <div class="artifact-chamber" id="artifact-stage">
+            <canvas id="lacrima-canvas" aria-label="Emerald star artifact, drag horizontally to turn"></canvas>
+            <div class="artifact-loading" id="artifact-loading" aria-hidden="true">
+              <span class="loading-ring"></span>
+            </div>
+          </div>
+        </section>
+      </aside>
     </div>
+  </main>
 
-    <main class="container">
-        <header class="hero">
-            <div class="hero-text">
-                <h1><span class="chrome-prefix">/home/</span><span class="name-line"><button type="button" id="star-trigger" aria-haspopup="dialog" aria-controls="death-star-overlay" aria-expanded="false">emerald</button><span class="cursor" aria-hidden="true">▌</span></span></h1>
-                <p class="subtitle">May the Force be with you.</p>
-            </div>
-            <svg class="hero-star" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 7C66 7 72 35 78 40S109 48 109 55S86 69 83 75S78 109 71 109S58 85 51 83S19 88 15 81S35 58 35 51S26 21 32 18S53 32 57 28S54 7 60 7Z"/></svg>
-        </header>
+  <!-- Preserved Easter Egg: Gadsden Flag -->
+  <div id="snake-popover" class="snake-popover" aria-hidden="true">
+    <img src="assets/flag.png" id="snake-img" alt="Gadsden flag">
+  </div>
 
-        <div class="profile-grid">
-            <div class="profile-main">
-                <button type="button" class="card about-card" id="snake-trigger" aria-controls="snake-img" aria-expanded="false">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5C7 2 17 2 17 6C17 10 6 8 6 12C6 16 18 13 18 18C18 21 8 22 7 18M18 5l3-1M18 5l2 2"/></svg>
-                    <span>Don't tread on me</span>
-                    <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                </button>
-
-                <section class="links-grid" aria-label="Links">
-                    <a href="https://t.me/emeraldfall" target="_blank" rel="noopener noreferrer" class="card link-card telegram-card">
-                        <span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2 2 7 4-5 4 3L21 4ZM9 13l10-7-8 9"/></svg></span>
-                        <span class="link-label">Telegram</span>
-                        <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                    </a>
-                    <a href="https://t.me/faststarsro_bot?start=ref5550544399" target="_blank" rel="noopener noreferrer" class="card link-card">
-                        <span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></span>
-                        <span class="link-label">Stars Shop</span>
-                        <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                    </a>
-                    <a href="https://t.me/SnowfallVPN_bot?start=referral_5550544399" target="_blank" rel="noopener noreferrer" class="card link-card">
-                        <span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-4 8-8 10-4-2-8-5-8-10V6l8-3ZM9 12l2 2 4-4"/></svg></span>
-                        <span class="link-label">VPN</span>
-                        <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                    </a>
-                    <a href="https://open.spotify.com/playlist/6LHHmGnB7rndcD5PDrdv7T?si=56d65c3460734f97" target="_blank" rel="noopener noreferrer" class="card link-card spotify-card">
-                        <span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 9c4-1 7-1 11 1M7 12c3-1 6-1 10 1M8 15c3-1 5-1 8 1"/></svg></span>
-                        <span class="link-label">Spotify Playlist</span>
-                        <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                    </a>
-                    <a href="https://steamcommunity.com/id/lordpavv" target="_blank" rel="noopener noreferrer" class="card link-card">
-                        <span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="7" r="4"/><circle cx="8" cy="17" r="3"/><path d="m10 15 4-5M11 18l7-7M5 16l-3-2"/></svg></span>
-                        <span class="link-label">Steam</span>
-                        <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                    </a>
-                    <a href="https://github.com/emeraldstar1337" target="_blank" rel="noopener noreferrer" class="card link-card github-card">
-                        <span class="link-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-4c-4 1-4-2-6-2M15 21v-4c0-1-.3-2-1-2 4-.5 6-2 6-6 0-1-.4-2-1-3 0-1 .2-2-.3-3-2 0-3 1-4 2a13 13 0 0 0-5.4 0C8 4 7 3 5 3c-.5 1-.3 2-.3 3C4 7 4 8 4 9c0 4 2 5.5 6 6-.7.4-1 1-1 2"/></svg></span>
-                        <span class="link-label">GitHub</span>
-                        <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                    </a>
-                </section>
-
-                <a href="https://telegra.ph/ochehn-vazhnaya-infa-02-07" target="_blank" rel="noopener noreferrer" class="card important-card">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/></svg>
-                    <span>Important information</span>
-                    <svg class="card-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                </a>
-            </div>
-
-            <aside class="profile-side">
-                <section class="card system-card" aria-label="Devices">
-                    <div class="system-item"><span class="label">OS:</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 20-6-3-3-7-3 7-6 3 9-20Z"/></svg>Arch Linux</span></div>
-                    <div class="system-item"><span class="label">Phone:</span><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg>Google Pixel 8 Pro</span></div>
-                </section>
-
-                <section class="card pepper-card" aria-label="Visualizer: DR PEPPER CAN">
-                    <div class="pepper-orbit" aria-hidden="true"></div>
-                    <div id="pepper-canvas-container" aria-hidden="true"></div>
-                    <div class="pepper-fallback" aria-hidden="true"><span>Dr Pepper</span><i></i></div>
-                    <div class="card-label">Visualizer: DR PEPPER CAN</div>
-                </section>
-            </aside>
-        </div>
-    </main>
-
-    <img src="assets/flag.png" id="snake-img" alt="Gadsden flag" aria-hidden="true">
-    <button type="button" id="john-banan" tabindex="-1" aria-hidden="true">Jonh Banan 773 is here.</button>
-    <dialog id="death-star-overlay" aria-label="Death Star">
-        <div id="death-star-canvas-container" aria-hidden="true"></div>
-        <div class="death-star-fallback" aria-hidden="true"><div class="death-star-dish"></div></div>
-        <button type="button" class="close-button" aria-label="Close Death Star" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </dialog>
+  <!-- Preserved Easter Egg: Jonh Banan 773 (16s idle) -->
+  <button type="button" id="john-banan" tabindex="-1" aria-hidden="true">
+    <span class="banan-dot" aria-hidden="true"></span>
+    <span>Jonh Banan 773 is here.</span>
+  </button>
 </body>
 </html>
